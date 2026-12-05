@@ -1,5 +1,5 @@
 import userRepository from "../repositories/userRepository.js"
-
+import bcrypt from "bcrypt"
 const userService = {
     recuperarUsuarios: async () => {
         try{
@@ -42,6 +42,20 @@ const userService = {
             console.log(error)
             throw new Error("erro ao atualizar o usuario")
         }
+    },
+    recuperarUsuariosPorEmail: async (email) => {
+        try{
+            const resultado = await userRepository.selecionarPorEmail(email)
+            return resultado
+        }
+        catch(error){
+            console.error(error)
+            throw new Error("Erro ao recuperar usuario por email " + error.message)
+        }
+    },
+    hashPassword: async(password) => {
+        const hashedPassword = await bcrypt.hash(password,10)
+        return hashedPassword
     }
 }
 

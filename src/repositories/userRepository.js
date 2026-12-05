@@ -23,6 +23,11 @@ const userRepository = {
         const sql = `UPDATE users SET name = ?, email = ?, password = ? WHERE id = ?;`
         const [rows] = await pool.execute (sql,[name, email, password, id])
         return rows
+    },
+    selecionarPorEmail: async (email) => {
+        const sql = `SELECT id, name, email, password FROM users WHERE email = ?;`
+        const rows = await pool.execute(sql, [email])
+        return rows[0][0]
     }
 } 
 
